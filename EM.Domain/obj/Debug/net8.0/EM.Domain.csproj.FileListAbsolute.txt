@@ -9,3 +9,4 @@ C:\EscolarManager\EM.Domain\obj\Debug\net8.0\EM.Domain.dll
 C:\EscolarManager\EM.Domain\obj\Debug\net8.0\refint\EM.Domain.dll
 C:\EscolarManager\EM.Domain\obj\Debug\net8.0\EM.Domain.pdb
 C:\EscolarManager\EM.Domain\obj\Debug\net8.0\ref\EM.Domain.dll
+C:\EscolarManager\EM.Domain\obj\Debug\net8.0\EM.Domain.sourcelink.json

@@ -227,6 +227,19 @@ namespace EM.Repository.Repositorios
             return alunos;
         }
 
+        // Metodo de obter proximo matricula
+        public int ObterProximaMatricula()
+        {
+            using var conexao = _factory.Create();
+            conexao.Open();
+
+            using var comando = conexao.CreateCommand();
+
+            comando.CommandText =
+                "SELECT COALESCE(MAX(MATRICULA), 0) + 1 AS PROXIMA_MATRICULA FROM TBALUNO";
+            return Convert.ToInt32(comando.ExecuteScalar());
+        }
+
         // Converte DateTime para inteiro AAAAMMDD
         private int ConverterNascimento(DateTime nascimento)
         {

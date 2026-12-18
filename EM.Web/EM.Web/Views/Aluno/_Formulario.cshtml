@@ -1,4 +1,5 @@
-﻿@model EM.Web.Models.AlunoViewModel
+﻿
+@model EM.Web.Models.AlunoViewModel
 
 <head>
     <meta charset="utf-8" />
@@ -14,12 +15,14 @@
 </head>
 
 <div asp-validation-summary="ModelOnly"
-     class="alert alert-danger validation-summary"></div>
+     class="alert alert-danger validation-summary">
+</div>
 
 <div class="row g-4">
 
     <!-- MATRÍCULA -->
     <div class="col-md-4">
+
         <label asp-for="Matricula" class="form-label">
             Matrícula
         </label>
@@ -49,11 +52,14 @@
         </div>
 
         <span asp-validation-for="Matricula"
-              class="text-danger small"></span>
+              class="text-danger small">
+        </span>
+
     </div>
 
     <!-- NOME -->
     <div class="col-md-8">
+
         <label asp-for="Nome" class="form-label">
             Nome completo
         </label>
@@ -63,11 +69,14 @@
                placeholder="Digite o nome completo" />
 
         <span asp-validation-for="Nome"
-              class="text-danger small"></span>
+              class="text-danger small">
+        </span>
+
     </div>
 
     <!-- CPF -->
     <div class="col-md-6">
+
         <label asp-for="CPF" class="form-label">
             CPF
         </label>
@@ -82,11 +91,14 @@
                autocomplete="off" />
 
         <span asp-validation-for="CPF"
-              class="text-danger small"></span>
+              class="text-danger small">
+        </span>
+
     </div>
 
     <!-- NASCIMENTO -->
     <div class="col-md-6">
+
         <label asp-for="Nascimento" class="form-label">
             Data de nascimento
         </label>
@@ -105,7 +117,9 @@
                     class="btn btn-outline-secondary"
                     id="abrirCalendario"
                     title="Selecionar data">
+
                 <i class="bi bi-calendar3"></i>
+
             </button>
 
             <input asp-for="Nascimento"
@@ -121,11 +135,14 @@
         </div>
 
         <span asp-validation-for="Nascimento"
-              class="text-danger small"></span>
+              class="text-danger small">
+        </span>
+
     </div>
 
     <!-- SEXO -->
     <div class="col-md-6">
+
         <label asp-for="Sexo" class="form-label">
             Sexo
         </label>
@@ -139,7 +156,9 @@
         </select>
 
         <span asp-validation-for="Sexo"
-              class="text-danger small"></span>
+              class="text-danger small">
+        </span>
+
     </div>
 
 </div>

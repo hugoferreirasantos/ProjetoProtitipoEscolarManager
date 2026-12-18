@@ -77,7 +77,12 @@ public class AlunoController : Controller
     [HttpGet]
     public IActionResult Criar()
     {
-        return View(new AlunoViewModel());
+        var aluno = new AlunoViewModel()
+        {
+            Matricula = _repositorio.ObterProximaMatricula()
+        };
+
+        return View(aluno);
     }
 
     // SALVAR ALUNO
