@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "W6bXSyWHyp0=",
+  "success": true,
+  "projectFilePath": "C:\\EscolarManager\\EM.Web\\EM.Web\\EM.Web.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Hugo Ferreira\\.nuget\\packages\\firebirdsql.data.firebirdclient\\10.3.4\\firebirdsql.data.firebirdclient.10.3.4.nupkg.sha512"
+  ],
+  "logs": []
+}

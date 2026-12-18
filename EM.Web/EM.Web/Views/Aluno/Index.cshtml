@@ -1,0 +1,313 @@
+﻿@model IEnumerable<EM.Domain.Entidades.Aluno>
+
+@{
+    ViewData["Title"] = "Alunos";
+}
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<div class="container alunos-container">
+
+    <!-- CABEÇALHO -->
+    <div class="alunos-header">
+
+        <div>
+            <h2>
+                <i class="bi bi-people"></i>
+                Alunos cadastrados
+            </h2>
+
+            <p>Gerencie, consulte e atualize os alunos cadastrados.</p>
+        </div>
+
+        <a asp-action="Criar" class="btn btn-primary btn-novo-aluno">
+            <i class="bi bi-person-plus"></i>
+            Novo aluno
+        </a>
+
+    </div>
+
+    <!-- MENSAGENS -->
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show alunos-alerta"
+             role="alert">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["Sucesso"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Fechar">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show alunos-alerta"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            @TempData["Erro"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Fechar">
+            </button>
+
+        </div>
+    }
+
+    <!-- CARD DE PESQUISA -->
+    <div class="card alunos-card mb-4">
+
+        <div class="card-body">
+
+            <div class="pesquisa-titulo">
+                <i class="bi bi-search"></i>
+                
+            </div>
+
+            <form asp-action="Index" method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- FILTRO -->
+                    <div class="col-md-3">
+
+                        <label for="opcao" class="form-label">
+                            Pesquisar por
+                        </label>
+
+                        <select name="opcao"
+                                id="opcao"
+                                class="form-select">
+
+                            <option value="Nome"
+                                    selected="@(Context.Request.Query["opcao"] == "Nome")">
+                                Nome
+                            </option>
+
+                            <option value="Matricula"
+                                    selected="@(Context.Request.Query["opcao"] == "Matricula")">
+                                Matrícula
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- CAMPO DE PESQUISA -->
+                    <div class="col-md-6">
+
+                        <label for="filtro" class="form-label">
+                            Termo de pesquisa
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+
+                            <input name="filtro"
+                                   id="filtro"
+                                   class="form-control"
+                                   value="@Context.Request.Query["filtro"]"
+                                   placeholder="Digite sua pesquisa..." />
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTÕES -->
+                    <div class="col-md-3">
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary flex-grow-1">
+
+                                <i class="bi bi-search"></i>
+                                Pesquisar
+
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary">
+
+                                <i class="bi bi-eraser"></i>
+                                Limpar
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- CARD DA LISTAGEM -->
+    <div class="card alunos-card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <div class="pesquisa-titulo mb-0">
+                    <i class="bi bi-list-ul"></i>
+                    Relação de alunos
+                </div>
+
+                <span class="badge bg-primary-subtle text-primary">
+                    @Model.Count() registro(s)
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle alunos-table">
+
+                    <thead>
+                        <tr>
+                            <th>Matrícula</th>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Nascimento</th>
+                            <th>Sexo</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Any())
+                        {
+                            @foreach (var aluno in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <span class="matricula-badge">
+                                            #@aluno.Matricula
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="aluno-nome">
+                                            <i class="bi bi-person-circle"></i>
+                                            @aluno.Nome
+                                        </div>
+                                    </td>
+
+                                    <td class="cpf-formatado">
+                                        @aluno.CPF
+                                    </td>
+
+                                    <td>
+                                        <span class="data-aluno">
+                                            <i class="bi bi-calendar3"></i>
+                                            @aluno.Nascimento.ToString("dd/MM/yyyy")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @aluno.Sexo
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2">
+
+                                            <a asp-action="Editar"
+                                               asp-route-matricula="@aluno.Matricula"
+                                               class="btn btn-sm btn-outline-primary btn-acao"
+                                               title="Editar aluno">
+
+                                                <i class="bi bi-pencil-square"></i>
+                                                Editar
+
+                                            </a>
+
+                                            <a asp-action="Excluir"
+                                               asp-route-matricula="@aluno.Matricula"
+                                               class="btn btn-sm btn-outline-danger btn-acao"
+                                               title="Excluir aluno">
+
+                                                <i class="bi bi-trash"></i>
+                                                Excluir
+
+                                            </a>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6">
+
+                                    <div class="alunos-vazio">
+
+                                        <i class="bi bi-people"></i>
+
+                                        <h5>Nenhum aluno encontrado</h5>
+
+                                        <p>
+                                            Não existem alunos para apresentar
+                                            com os critérios informados.
+                                        </p>
+
+                                        <a asp-action="Criar"
+                                           class="btn btn-primary btn-sm">
+
+                                            <i class="bi bi-person-plus"></i>
+                                            Cadastrar aluno
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/aluno.js" asp-append-version="true"></script>
+}

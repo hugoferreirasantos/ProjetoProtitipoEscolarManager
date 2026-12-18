@@ -1,0 +1,79 @@
+﻿
+@model EM.Web.Models.AlunoViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar aluno";
+}
+
+<div class="container cadastro-container">
+
+    <!-- CABEÇALHO -->
+    <div class="cadastro-header">
+        <div>
+            <h2>
+                <i class="bi bi-person-plus"></i>
+                Cadastrar aluno
+            </h2>
+
+            <p>
+                Preencha os dados para cadastrar um novo aluno.
+            </p>
+        </div>
+    </div>
+
+    <!-- CARD PRINCIPAL -->
+    <div class="card cadastro-card">
+
+        <div class="card-body">
+
+            <!-- IDENTIFICAÇÃO DA SEÇÃO -->
+            <div class="form-section-title">
+                <i class="bi bi-person-vcard"></i>
+                Dados pessoais
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <form asp-action="Criar" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <partial name="_Formulario" model="Model" />
+
+                <hr class="my-4" />
+
+                <!-- BOTÕES -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Voltar
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-check-lg"></i>
+                        Salvar aluno
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/aluno.js"
+            asp-append-version="true"></script>
+}

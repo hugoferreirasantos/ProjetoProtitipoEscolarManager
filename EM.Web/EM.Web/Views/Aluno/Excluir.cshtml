@@ -1,0 +1,33 @@
+﻿@model EM.Domain.Entidades.Aluno
+
+@{
+    ViewData["Title"] = "Excluir aluno";
+}
+
+<div class="container mt-4">
+    <h2>Excluir aluno</h2>
+
+    <div class="alert alert-warning">
+        Tem certeza de que deseja excluir este aluno?
+    </div>
+
+    <p><strong>Matrícula:</strong> @Model.Matricula</p>
+    <p><strong>Nome:</strong> @Model.Nome</p>
+    <p><strong>CPF:</strong> @Model.CPF</p>
+
+    <form asp-action="Excluir" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="matricula"
+               value="@Model.Matricula" />
+
+        <button type="submit" class="btn btn-danger">
+            Confirmar exclusão
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancelar
+        </a>
+    </form>
+</div>
